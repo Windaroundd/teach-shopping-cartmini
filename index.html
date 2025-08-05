@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart - Giỏ Hàng</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <h1 class="logo">
+          <i class="fas fa-shopping-bag"></i>
+          ShopCart
+        </h1>
+        <div class="cart-icon">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count" id="cartCount">3</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="container">
+        <div class="cart-header">
+          <h2>Giỏ Hàng Của Bạn</h2>
+          <span class="item-count" id="itemCount">3 sản phẩm</span>
+        </div>
+
+        <!-- Cart Content -->
+        <div class="cart-content">
+          <!-- Cart Items -->
+          <div class="cart-items" id="cartItems">
+            <!-- Item 1 -->
+            <div class="cart-item" data-id="1">
+              <div class="item-image">
+                <img
+                  src="/placeholder.svg?height=100&width=100"
+                  alt="iPhone 15"
+                />
+              </div>
+              <div class="item-details">
+                <h3 class="item-name">iPhone 15 Pro Max</h3>
+                <p class="item-description">256GB, Màu Titan Tự Nhiên</p>
+                <div class="item-actions">
+                  <button class="btn-remove" data-id="1">
+                    <i class="fas fa-trash"></i>
+                    Xóa
+                  </button>
+                  <button class="btn-save" data-id="1">
+                    <i class="fas fa-heart"></i>
+                    Lưu
+                  </button>
+                </div>
+              </div>
+              <div class="item-quantity">
+                <button class="quantity-btn decrease" data-id="1">-</button>
+                <input
+                  type="number"
+                  class="quantity-input"
+                  value="1"
+                  min="1"
+                  data-id="1"
+                />
+                <button class="quantity-btn increase" data-id="1">+</button>
+              </div>
+              <div class="item-price">
+                <span class="current-price">29.990.000₫</span>
+                <span class="original-price">32.990.000₫</span>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="cart-item" data-id="2">
+              <div class="item-image">
+                <img
+                  src="/placeholder.svg?height=100&width=100"
+                  alt="MacBook Air"
+                />
+              </div>
+              <div class="item-details">
+                <h3 class="item-name">MacBook Air M2</h3>
+                <p class="item-description">13 inch, 8GB RAM, 256GB SSD</p>
+                <div class="item-actions">
+                  <button class="btn-remove" data-id="2">
+                    <i class="fas fa-trash"></i>
+                    Xóa
+                  </button>
+                  <button class="btn-save" data-id="2">
+                    <i class="fas fa-heart"></i>
+                    Lưu
+                  </button>
+                </div>
+              </div>
+              <div class="item-quantity">
+                <button class="quantity-btn decrease" data-id="2">-</button>
+                <input
+                  type="number"
+                  class="quantity-input"
+                  value="2"
+                  min="1"
+                  data-id="2"
+                />
+                <button class="quantity-btn increase" data-id="2">+</button>
+              </div>
+              <div class="item-price">
+                <span class="current-price">27.990.000₫</span>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="cart-item" data-id="3">
+              <div class="item-image">
+                <img
+                  src="/placeholder.svg?height=100&width=100"
+                  alt="AirPods Pro"
+                />
+              </div>
+              <div class="item-details">
+                <h3 class="item-name">AirPods Pro (2nd Gen)</h3>
+                <p class="item-description">Chống ồn chủ động, USB-C</p>
+                <div class="item-actions">
+                  <button class="btn-remove" data-id="3">
+                    <i class="fas fa-trash"></i>
+                    Xóa
+                  </button>
+                  <button class="btn-save" data-id="3">
+                    <i class="fas fa-heart"></i>
+                    Lưu
+                  </button>
+                </div>
+              </div>
+              <div class="item-quantity">
+                <button class="quantity-btn decrease" data-id="3">-</button>
+                <input
+                  type="number"
+                  class="quantity-input"
+                  value="1"
+                  min="1"
+                  data-id="3"
+                />
+                <button class="quantity-btn increase" data-id="3">+</button>
+              </div>
+              <div class="item-price">
+                <span class="current-price">6.490.000₫</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cart Summary -->
+          <div class="cart-summary">
+            <div class="summary-card">
+              <h3>Tóm Tắt Đơn Hàng</h3>
+
+              <div class="summary-row">
+                <span>Tạm tính:</span>
+                <span id="subtotal">91.460.000₫</span>
+              </div>
+
+              <div class="summary-row">
+                <span>Giảm giá:</span>
+                <span class="discount" id="discount">-3.000.000₫</span>
+              </div>
+
+              <div class="summary-row">
+                <span>Phí vận chuyển:</span>
+                <span id="shipping">Miễn phí</span>
+              </div>
+
+              <div class="summary-row total">
+                <span>Tổng cộng:</span>
+                <span id="total">88.460.000₫</span>
+              </div>
+
+              <!-- Promo Code -->
+              <div class="promo-section">
+                <input
+                  type="text"
+                  class="promo-input"
+                  placeholder="Nhập mã giảm giá"
+                  id="promoCode"
+                />
+                <button class="btn-promo" id="applyPromo">Áp dụng</button>
+              </div>
+
+              <!-- Checkout Button -->
+              <button class="btn-checkout" id="checkoutBtn">
+                <i class="fas fa-lock"></i>
+                Thanh Toán Ngay
+              </button>
+
+              <!-- Continue Shopping -->
+              <button class="btn-continue" id="continueBtn">
+                <i class="fas fa-arrow-left"></i>
+                Tiếp Tục Mua Sắm
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty Cart State (Hidden by default) -->
+        <div class="empty-cart" id="emptyCart" style="display: none">
+          <div class="empty-cart-content">
+            <i class="fas fa-shopping-cart empty-icon"></i>
+            <h3>Giỏ hàng của bạn đang trống</h3>
+            <p>Hãy thêm một số sản phẩm vào giỏ hàng để bắt đầu mua sắm!</p>
+            <button class="btn-shop-now">
+              <i class="fas fa-shopping-bag"></i>
+              Mua Sắm Ngay
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 ShopCart. Dự án thực hành JavaScript.</p>
+      </div>
+    </footer>
+
+    <!-- JavaScript file for students to practice -->
+    <script src="script.js"></script>
+  </body>
+</html>
